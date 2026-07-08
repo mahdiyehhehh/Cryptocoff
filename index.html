@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Crypto Coff · premium café</title>
+  <!-- Google Fonts: elegant serif + clean sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f1dcc4;  /* cream beige base */
+      font-family: 'Inter', sans-serif;
+      color: #3a2e1e;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* brand color variables from image 2 */
+    :root {
+      --herb-olive: #696e21;
+      --spice-orange: #df802c;
+      --apricot-glow: #e39168;
+      --sunlit-orchard: #c9b965;
+      --cream-beige: #f1dcc4;
+      --dark-ink: #2a241a;
+      --gold-accent: #b58a4b;
+    }
+
+    h1, h2, h3, h4, .serif {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ----- buttons & accents ----- */
+    .btn-primary {
+      background: var(--spice-orange);
+      border: none;
+      padding: 0.9rem 2.6rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      color: white;
+      border-radius: 60px;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 18px rgba(223, 128, 44, 0.25);
+      cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-primary:hover {
+      background: #c96f1f;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(223, 128, 44, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--herb-olive);
+      padding: 0.8rem 2.4rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      color: var(--herb-olive);
+      border-radius: 60px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-outline:hover {
+      background: var(--herb-olive);
+      color: white;
+      border-color: var(--herb-olive);
+    }
+
+    /* ----- header / nav (luxury minimal) ----- */
+    .navbar {
+      padding: 1.6rem 0 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(105, 110, 33, 0.15);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--herb-olive);
+    }
+    .logo span {
+      color: var(--spice-orange);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.4rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark-ink);
+      transition: color 0.2s;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover {
+      color: var(--spice-orange);
+      border-bottom-color: var(--spice-orange);
+    }
+
+    /* ----- hero (inspired by Image 1: einteig) ----- */
+    .hero {
+      padding: 4rem 0 5rem;
+      background: linear-gradient(145deg, #f1dcc4 0%, #f7ede0 100%);
+      border-radius: 0 0 60px 60px;
+      margin-bottom: 2rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .hero-content h1 {
+      font-size: 4.2rem;
+      line-height: 1.1;
+      font-weight: 700;
+      color: var(--herb-olive);
+      margin-bottom: 1.5rem;
+    }
+    .hero-content h1 i {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--spice-orange);
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #4b4030;
+      max-width: 450px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+      line-height: 1.6;
+    }
+    .hero-image {
+      background: var(--sunlit-orchard);
+      border-radius: 40px;
+      height: 380px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><rect width="400" height="300" fill="%23c9b965" /><circle cx="120" cy="120" r="50" fill="%23df802c" opacity="0.3"/><circle cx="280" cy="180" r="70" fill="%23e39168" opacity="0.3"/><circle cx="200" cy="220" r="40" fill="%23696e21" opacity="0.2"/></svg>');
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 30px 40px -20px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      color: white;
+      font-weight: 300;
+      padding: 2rem;
+      background-blend-mode: overlay;
+    }
+    .hero-image:hover {
+      transform: scale(1.01);
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--herb-olive);
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: #6b5f4b;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+    .divider {
+      width: 70px;
+      height: 3px;
+      background: var(--spice-orange);
+      margin: 0.8rem 0 2rem;
+    }
+
+    /* cards & grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .card-premium {
+      background: rgba(255, 250, 240, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 2.2rem 1.8rem;
+      border-radius: 32px;
+      border: 1px solid rgba(255,255,240,0.5);
+      box-shadow: 0 12px 28px -8px rgba(105, 110, 33, 0.08);
+      transition: all 0.3s ease;
+    }
+    .card-premium:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 40px -12px rgba(105, 110, 33, 0.15);
+      background: #fffcf5;
+    }
+    .card-premium h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--herb-olive);
+      margin-bottom: 0.5rem;
+    }
+    .card-premium .price {
+      font-weight: 600;
+      color: var(--spice-orange);
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* menu items (no food photos) */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem 2.5rem;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(105, 110, 33, 0.2);
+      padding: 0.9rem 0;
+      font-size: 1.05rem;
+    }
+    .menu-item .name {
+      font-weight: 500;
+    }
+    .menu-item .price {
+      font-weight: 600;
+      color: var(--spice-orange);
+    }
+
+    /* gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.2rem;
+    }
+    .gallery-grid .gallery-item {
+      background: var(--sunlit-orchard);
+      border-radius: 28px;
+      height: 200px;
+      background-image: linear-gradient(135deg, #e39168 0%, #c9b965 100%);
+      background-size: cover;
+      background-position: center;
+      transition: all 0.3s ease;
+      filter: saturate(0.9);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+    }
+    .gallery-grid .gallery-item:hover {
+      transform: scale(1.02);
+      filter: saturate(1.1);
+      box-shadow: 0 18px 30px -8px rgba(0,0,0,0.1);
+    }
+    /* placeholders for gallery (representing café photos) */
+    .gallery-item:nth-child(1) { background-image: linear-gradient(145deg, #df802c, #e39168); }
+    .gallery-item:nth-child(2) { background-image: linear-gradient(145deg, #696e21, #c9b965); }
+    .gallery-item:nth-child(3) { background-image: linear-gradient(145deg, #c9b965, #f1dcc4); }
+    .gallery-item:nth-child(4) { background-image: linear-gradient(145deg, #e39168, #df802c); }
+
+    /* testimonials */
+    .testimonial-card {
+      background: white;
+      padding: 2rem 2rem 2.5rem;
+      border-radius: 40px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.03);
+      border: 1px solid rgba(255,255,240,0.6);
+    }
+    .testimonial-card p {
+      font-size: 1.1rem;
+      font-style: italic;
+      color: #2f281d;
+    }
+
+    /* footer */
+    .footer {
+      background: var(--herb-olive);
+      color: #f1e8d8;
+      padding: 3.5rem 0 2rem;
+      margin-top: 4rem;
+      border-radius: 50px 50px 0 0;
+    }
+    .footer a {
+      color: #f1e8d8;
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(255,255,240,0.2);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 2rem;
+    }
+
+    /* responsive */
+    @media (max-width: 992px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-content h1 { font-size: 3.2rem; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .navbar { flex-direction: column; gap: 1rem; align-items: flex-start; }
+      .nav-links { flex-wrap: wrap; gap: 1.2rem; }
+      .hero { padding: 2.5rem 0; }
+      .hero-content h1 { font-size: 2.8rem; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .container { padding: 0 1.2rem; }
+    }
+
+    /* micro interactions */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo">Crypto<span>Coff</span></div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Menu</a>
+        <a href="#">Gallery</a>
+        <a href="#">Contact</a>
+        <a href="#" class="btn-outline" style="padding:0.4rem 1.6rem;">Reserve</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- HERO inspired by Image 1 (EIN TEIG) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content fade-in">
+        <h1>where <i>flavor</i><br>meets rhythm</h1>
+        <p>Specialty coffee · brunch · co-working · open decks. <br>Chalong, Phuket.</p>
+        <div>
+          <a href="#" class="btn-primary">Order now</a>
+          <span style="margin-left:1.2rem; font-weight:300; color:#4b4030;">☕ 8am – 7pm</span>
+        </div>
+        <div style="margin-top:2rem; display:flex; gap:1.5rem; font-size:0.85rem; color:#5f5340;">
+          <span>📍 Chalong, Phuket</span>
+          <span>📧 cryptocoffphuket@gmail.com</span>
+        </div>
+      </div>
+      <div class="hero-image fade-in delay-1">
+        <span style="background: rgba(0,0,0,0.3); backdrop-filter:blur(2px); padding:0.4rem 2rem; border-radius:60px; font-weight:300;">est. 2021</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & SIGNATURE -->
+  <div class="container" style="padding-top:1rem;">
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; align-items:flex-end;">
+      <div>
+        <span class="section-sub">About</span>
+        <h2 class="section-title">coffee · people · music</h2>
+        <div class="divider"></div>
+      </div>
+      <p style="max-width:480px; color:#4b4030; font-weight:300; line-height:1.7;">Open daily · co-working space · community-driven. From sunrise to sunset, we serve bold flavors and a warm welcome.</p>
+    </div>
+  </div>
+
+  <!-- SIGNATURE EXPERIENCE (3 cards) -->
+  <div class="container" style="margin-top:2.5rem;">
+    <div class="grid-3">
+      <div class="card-premium fade-in">
+        <h3>☕ pour over</h3>
+        <p style="color:#4f4433; margin:0.6rem 0;">Single origin · slow brew</p>
+        <span class="price">฿150</span>
+      </div>
+      <div class="card-premium fade-in delay-1">
+        <h3>🍰 weekly cake</h3>
+        <p style="color:#4f4433; margin:0.6rem 0;">Carrot · Basque · Crepe</p>
+        <span class="price">฿119</span>
+      </div>
+      <div class="card-premium fade-in delay-2">
+        <h3>🎧 open decks</h3>
+        <p style="color:#4f4433; margin:0.6rem 0;">bring your gear · no judges</p>
+        <span class="price">DM to play</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ELEGANT MENU (no food photos, typography & dividers) -->
+  <div class="container" style="margin-top:4rem;">
+    <span class="section-sub">Menu</span>
+    <h2 class="section-title" style="font-size:2.4rem;">daily selection</h2>
+    <div class="divider"></div>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="name">Carrot Cake</span><span class="price">฿119</span></div>
+      <div class="menu-item"><span class="name">Raspberry Crepe Cake</span><span class="price">฿119</span></div>
+      <div class="menu-item"><span class="name">Nutella Banoffee</span><span class="price">฿119</span></div>
+      <div class="menu-item"><span class="name">Basque Burnt Cheesecake</span><span class="price">฿119</span></div>
+      <div class="menu-item"><span class="name">Strawberry Cheese Pie</span><span class="price">฿119</span></div>
+      <div class="menu-item"><span class="name">Croissant · Chicken Pie</span><span class="price">฿119</span></div>
+      <div class="menu-item"><span class="name">Cinnamon Roll</span><span class="price">฿119</span></div>
+      <div class="menu-item"><span class="name">Matcha · Espresso</span><span class="price">฿95</span></div>
+    </div>
+    <div style="margin: 2rem 0; text-align:right;">
+      <a href="#" class="btn-outline" style="padding:0.6rem 2rem;">full menu →</a>
+    </div>
+  </div>
+
+  <!-- GALLERY (café photos / atmosphere) -->
+  <div class="container" style="margin-top:3rem;">
+    <span class="section-sub">atmosphere</span>
+    <h2 class="section-title" style="font-size:2.2rem;">gallery</h2>
+    <div class="divider"></div>
+    <div class="gallery-grid">
+      <div class="gallery-item"></div>
+      <div class="gallery-item"></div>
+      <div class="gallery-item"></div>
+      <div class="gallery-item"></div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="container" style="margin-top:4rem;">
+    <span class="section-sub">testimonials</span>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+      <div class="testimonial-card fade-in">
+        <p>“The best coffee in Chalong. The space is perfect for remote work, and the weekly cakes are dangerous.”</p>
+        <div style="margin-top:1rem; font-weight:600;">— Pavit</div>
+      </div>
+      <div class="testimonial-card fade-in delay-1">
+        <p>“Open decks night was magic. No pressure, just vibes and great people. Crypto Coff feels like home.”</p>
+        <div style="margin-top:1rem; font-weight:600;">— Sip & Relax</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESERVATION / CONTACT + LOCATION -->
+  <div class="container" style="margin-top:4rem; background: #f7ede0; padding:2.8rem 2.8rem; border-radius:60px;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+      <div>
+        <span class="section-sub">reserve</span>
+        <h2 class="section-title" style="font-size:2.2rem;">book your seat</h2>
+        <div class="divider"></div>
+        <p style="margin-bottom:1.4rem;">Open daily 8 AM – 7 PM · co-working & café</p>
+        <a href="#" class="btn-primary">DM for booking</a>
+        <div style="margin-top:1.8rem;">
+          <p><span style="font-weight:600;">📍</span> Chalong, Phuket</p>
+          <p><span style="font-weight:600;">📧</span> cryptocoffphuket@gmail.com</p>
+          <p><span style="font-weight:600;">📞</span> +66 76 682 246</p>
+        </div>
+      </div>
+      <div style="background: var(--sunlit-orchard); border-radius:40px; min-height:180px; display:flex; align-items:center; justify-content:center; color:white; background-image: linear-gradient(135deg, #696e21, #c9b965);">
+        <span style="background:rgba(0,0,0,0.2); padding:0.6rem 2.2rem; border-radius:60px;">📍 maps.app.goo.gl/...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTAGRAM & SOCIAL -->
+  <div class="container" style="margin-top:2.5rem; text-align:center;">
+    <span class="section-sub">follow us</span>
+    <div style="display:flex; justify-content:center; gap:2.5rem; flex-wrap:wrap; font-size:1.3rem;">
+      <a href="#" style="color:var(--herb-olive); text-decoration:none; border-bottom:1px solid transparent;">📸 @cryptocoff</a>
+      <a href="#" style="color:var(--herb-olive); text-decoration:none; border-bottom:1px solid transparent;">🔗 linktr.ee/CryptoCoff</a>
+      <a href="#" style="color:var(--herb-olive); text-decoration:none; border-bottom:1px solid transparent;">📧 forms.office.com</a>
+    </div>
+  </div>
+
+  <!-- PREMIUM FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div style="font-family:'Playfair Display'; font-size:2rem; font-weight:700; margin-bottom:0.5rem;">Crypto<span style="color:var(--spice-orange);">Coff</span></div>
+        <p style="opacity:0.8; max-width:260px;">Coffee, brunch & community. Est. 2021 · Phuket</p>
+      </div>
+      <div>
+        <h4 style="font-weight:600; margin-bottom:0.8rem;">Visit</h4>
+        <p>Chalong, Phuket</p>
+        <p>Open 8am – 7pm</p>
+      </div>
+      <div>
+        <h4 style="font-weight:600; margin-bottom:0.8rem;">Contact</h4>
+        <p>+66 76 682 246</p>
+        <p>cryptocoffphuket@gmail.com</p>
+      </div>
+      <div>
+        <h4 style="font-weight:600; margin-bottom:0.8rem;">Social</h4>
+        <p>@cryptocoff</p>
+        <p>linktr.ee/CryptoCoff</p>
+      </div>
+    </div>
+    <div class="container" style="border-top:1px solid rgba(255,255,240,0.15); margin-top:2rem; padding-top:1.5rem; display:flex; justify-content:space-between; flex-wrap:wrap; font-size:0.85rem; opacity:0.7;">
+      <span>© 2026 Crypto Coff · all rights reserved</span>
+      <span>design inspired by EIN TEIG · color palette 朝摘の果寒</span>
+    </div>
+  </footer>
+
+  <!-- smooth scroll / subtle js micro-interactions -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // intersection observer for fade-in (extra polish)
+      const faders = document.querySelectorAll('.fade-in');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, { threshold: 0.15 });
+      faders.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
